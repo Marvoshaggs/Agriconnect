@@ -1,0 +1,30 @@
+[2025-11-03 16:35:44] TO:tagimarvo@gmail.com | SUBJECT:Welcome to Agriconnect
+<div style="font-family: Arial, sans-serif; line-height:1.6"><h2>Hi Benson,</h2><p>Thank you for registering as a consumer on Agriconnect.</p><p>You can now log in and start using the platform.</p><p>For your security, we use two-factor authentication (OTP) at sign-in. Please ensure you can receive emails at tagimarvo@gmail.com.</p><p>Regards,<br>Agriconnect</p></div>
+
+[2025-11-10 07:26:49] TO:john.doe@ex.com | SUBJECT:Your Agriconnect Login OTP
+<div style="font-family: Arial, sans-serif; line-height:1.6"><p>Hi Charles,</p><p>Your one-time code is: <strong style="font-size:18px">181434</strong></p><p>This code expires in 10 minutes.</p></div>
+
+[2025-11-10 07:57:50] TO:tagimarvo@gmail.com | SUBJECT:Welcome to Agriconnect
+<div style="font-family: Arial, sans-serif; line-height:1.6"><h2>Hi Marvine,</h2><p>Thank you for registering as a farmer on Agriconnect.</p><p>You can now log in and start using the platform.</p><p>For your security, we use two-factor authentication (OTP) at sign-in. Please ensure you can receive emails at tagimarvo@gmail.com.</p><p>Regards,<br>Agriconnect</p></div>
+
+[2025-11-10 07:58:06] TO:tagimarvo@gmail.com | SUBJECT:Your Agriconnect Login OTP
+<div style="font-family: Arial, sans-serif; line-height:1.6"><p>Hi Marvine,</p><p>Your one-time code is: <strong style="font-size:18px">938276</strong></p><p>This code expires in 10 minutes.</p></div>
+
+[2025-11-10 10:40:02] STATUS: FAILURE | TO:gafav73434@wivstore.com | SUBJECT:Welcome to Agriconnect
+ERROR: Unknown mail() error
+---- BODY ----
+<div style="font-family: Arial, sans-serif; line-height:1.6"><h2>Hi Charles,</h2><p>Thank you for registering as a farmer on Agriconnect.</p><p>You can now log in and start using the platform.</p><p>For your security, we use two-factor authentication (OTP) at sign-in. Please ensure you can receive emails at gafav73434@wivstore.com.</p><p>Regards,<br>Agriconnect</p></div>
+---- END BODY ----
+
+[2025-11-10 10:45:08] STATUS: FAILURE | TO:gafav73434@wivstore.com | SUBJECT:Your Agriconnect Login OTP
+ERROR: Unknown mail() error
+---- BODY ----
+<div style="font-family: Arial, sans-serif; line-height:1.6"><p>Hi Charles,</p><p>Your one-time code is: <strong style="font-size:18px">883042</strong></p><p>This code expires in 10 minutes.</p></div>
+---- END BODY ----
+
+[2025-11-10 10:46:55] STATUS: FAILURE | TO:tagimarvo@gmail.com | SUBJECT:Your Agriconnect Login OTP
+ERROR: Unknown mail() error
+---- BODY ----
+<div style="font-family: Arial, sans-serif; line-height:1.6"><p>Hi Marvine,</p><p>Your one-time code is: <strong style="font-size:18px">499915</strong></p><p>This code expires in 10 minutes.</p></div>
+---- END BODY ----
+
