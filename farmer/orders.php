@@ -54,7 +54,7 @@ if (isset($_POST['update_status']) && isset($_POST['order_id']) && isset($_POST[
 }
 
 // Build query based on filters
-$query = "SELECT o.id, o.created_at, o.total_amount, 
+$query = "SELECT o.id, o.order_date, o.total_amount, o.payment_status,
           CONCAT(u.first_name, ' ', u.last_name) as customer_name, 
           (SELECT MIN(oi.status) FROM order_items oi 
            JOIN products p ON oi.product_id = p.id 
@@ -63,7 +63,7 @@ $query = "SELECT o.id, o.created_at, o.total_amount,
            JOIN products p ON oi.product_id = p.id 
            WHERE oi.order_id = o.id AND p.farmer_id = ?) as item_count
           FROM orders o
-          JOIN users u ON o.user_id = u.id
+          JOIN users u ON o.consumer_id = u.id
           WHERE o.id IN (
               SELECT DISTINCT oi.order_id FROM order_items oi
               JOIN products p ON oi.product_id = p.id
@@ -93,18 +93,18 @@ if ($status) {
 }
 
 if ($dateFrom) {
-    $query .= " AND DATE(o.created_at) >= ?";
+    $query .= " AND DATE(o.order_date) >= ?";
     $params[] = $dateFrom;
     $types .= "s";
 }
 
 if ($dateTo) {
-    $query .= " AND DATE(o.created_at) <= ?";
+    $query .= " AND DATE(o.order_date) <= ?";
     $params[] = $dateTo;
     $types .= "s";
 }
 
-$query .= " ORDER BY o.created_at DESC";
+$query .= " ORDER BY o.order_date DESC";
 
 // Execute the query
 $stmt = $conn->prepare($query);
@@ -116,40 +116,31 @@ while ($row = $result->fetch_assoc()) {
     $orders[] = $row;
 }
 
-include '../includes/header.php';
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Agriconnect</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="../css/farmer-dashboard.css">
+</head>
+<body>
+<?php include '../includes/header.php'; ?>
 
-<link rel="stylesheet" href="../css/farmer-dashboard.css">
-
-<div class="dashboard-container">
+<div class="dashboard-container no-sidebar">
     <div class="dashboard-sidebar">
-        <div class="farmer-profile">
-            <div class="farmer-avatar">
-                <?php 
-                    $profileImgSrc = '';
-                    $user = getUserById($farmerId);
-                    if (!empty($user['profile_image'])) {
-                        $profileImgSrc = resolveImagePath($user['profile_image'], 'farmer');
-                    }
-                ?>
-                <?php if (!empty($profileImgSrc)): ?>
-                    <img src="<?php echo htmlspecialchars($profileImgSrc); ?>" alt="<?php echo htmlspecialchars(trim(($_SESSION['first_name'] ?? '') . ' ' . ($_SESSION['last_name'] ?? ''))); ?>">
-                <?php else: ?>
-                    <i class="fas fa-user-circle"></i>
-                <?php endif; ?>
-            </div>
-            <h3><?php echo htmlspecialchars($_SESSION['username']); ?></h3>
-            <p>Farmer</p>
-        </div>
         <nav class="dashboard-nav">
             <ul>
-                <li><a href="dashboard.php"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-                <li><a href="products.php"><i class="fas fa-leaf"></i> My Products</a></li>
-                <li class="active"><a href="orders.php"><i class="fas fa-shopping-basket"></i> Orders</a></li>
-                <li><a href="profile.php"><i class="fas fa-user"></i> Profile</a></li>
-                <li><a href="messages.php"><i class="fas fa-envelope"></i> Messages</a></li>
-            </ul>
-        </nav>
+                 <li><a href="dashboard.php"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                 <li><a href="products.php"><i class="fas fa-leaf"></i> My Products</a></li>
+                 <li class="active"><a href="orders.php"><i class="fas fa-shopping-basket"></i> Orders</a></li>
+                 <li><a href="profile.php"><i class="fas fa-user"></i> Profile</a></li>
+                 <li><a href="messages.php"><i class="fas fa-envelope"></i> Messages</a></li>
+             </ul>
+         </nav>
     </div>
     
     <div class="dashboard-content">
@@ -184,7 +175,7 @@ include '../includes/header.php';
                     <input type="date" id="date_to" name="date_to" value="<?php echo htmlspecialchars($dateTo); ?>">
                 </div>
                 
-                <button type="submit" class="btn btn-filter">Filter</button>
+                <button type="submit" class="btn btn-primary">Filter</button>
                 <a href="orders.php" class="btn-text">Clear Filters</a>
             </form>
         </div>
@@ -208,6 +199,7 @@ include '../includes/header.php';
                             <th>Items</th>
                             <th>Total</th>
                             <th>Status</th>
+                            <th>Payment</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -215,13 +207,18 @@ include '../includes/header.php';
                         <?php foreach ($orders as $order): ?>
                             <tr>
                                 <td>#<?php echo $order['id']; ?></td>
-                                <td><?php echo date('M d, Y', strtotime($order['created_at'])); ?></td>
+                                <td><?php echo date('M d, Y', strtotime($order['order_date'])); ?></td>
                                 <td><?php echo htmlspecialchars($order['customer_name']); ?></td>
                                 <td><?php echo $order['item_count']; ?> items</td>
                                 <td>KSh <?php echo number_format($order['total_amount'], 2); ?></td>
                                 <td>
-                                    <span class="status-badge status-<?php echo strtolower($order['status']); ?>">
-                                        <?php echo $order['status']; ?>
+                                    <span class="status status-<?php echo strtolower($order['status']); ?>">
+                                        <?php echo htmlspecialchars($order['status']); ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="status status-<?php echo strtolower($order['payment_status']); ?>">
+                                        <?php echo htmlspecialchars(ucfirst($order['payment_status'])); ?>
                                     </span>
                                 </td>
                                 <td>
@@ -313,3 +310,5 @@ include '../includes/header.php';
 </script>
 
 <?php include '../includes/footer.php'; ?>
+</body>
+</html>

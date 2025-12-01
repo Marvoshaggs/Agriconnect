@@ -2,12 +2,26 @@
 // Keeps the script reference valid and ready for enhancements.
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile nav toggle
+  // Mobile nav toggle — target ONLY the header nav to avoid conflicts
   const mobileBtn = document.querySelector('.mobile-menu-btn');
-  const nav = document.querySelector('header nav, nav');
+  const nav = document.querySelector('header nav');
   if (mobileBtn && nav) {
     mobileBtn.addEventListener('click', () => {
       nav.classList.toggle('open');
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !mobileBtn.contains(e.target)) {
+        nav.classList.remove('open');
+      }
+    });
+
+    // Close on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+      }
     });
   }
 

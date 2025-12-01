@@ -36,6 +36,14 @@ $DB_NAME = getenv('DB_NAME') ?: 'agriconnect';
 $DB_PORT = getenv('DB_PORT') ?: null; // optional, defaults to MySQL default
 $DB_AUTO_SETUP = getenv('DB_AUTO_SETUP'); // '1' or '0' (default to '1' if not set)
 
+// M-Pesa environment variables
+$MPESA_ENV = getenv('MPESA_ENV') ?: 'sandbox';
+$MPESA_CONSUMER_KEY = getenv('MPESA_CONSUMER_KEY') ?: '';
+$MPESA_CONSUMER_SECRET = getenv('MPESA_CONSUMER_SECRET') ?: '';
+$MPESA_SHORTCODE = getenv('MPESA_SHORTCODE') ?: '';
+$MPESA_PASSKEY = getenv('MPESA_PASSKEY') ?: '';
+$MPESA_CALLBACK_URL = getenv('MPESA_CALLBACK_URL') ?: '';
+
 define('DB_HOST', $DB_HOST);
 define('DB_USER', $DB_USER);
 define('DB_PASS', $DB_PASS);
@@ -111,6 +119,15 @@ define('SITE_URL', 'http://' . $_SERVER['HTTP_HOST'] . '/Agriconnect');
 define('UPLOAD_DIR', $_SERVER['DOCUMENT_ROOT'] . '/Agriconnect/uploads/');
 define('PRODUCT_IMG_DIR', UPLOAD_DIR . 'products/');
 define('PROFILE_IMG_DIR', UPLOAD_DIR . 'profiles/');
+
+// M-Pesa constants
+define('MPESA_ENV', $MPESA_ENV);
+define('MPESA_CONSUMER_KEY', $MPESA_CONSUMER_KEY);
+define('MPESA_CONSUMER_SECRET', $MPESA_CONSUMER_SECRET);
+define('MPESA_SHORTCODE', $MPESA_SHORTCODE);
+define('MPESA_PASSKEY', $MPESA_PASSKEY);
+// Default callback to SITE_URL/mpesa/callback.php if not set
+define('MPESA_CALLBACK_URL', $MPESA_CALLBACK_URL ?: (SITE_URL . '/mpesa/callback.php'));
 
 // Create upload directories if they don't exist
 if (!file_exists(UPLOAD_DIR)) {

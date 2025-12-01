@@ -105,42 +105,34 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['place_order'])) {
     // If no errors, create order
     if (empty($errors)) {
         $conn->begin_transaction();
-        
         try {
-            // Create order (align schema: consumer_id)
-            $query = "INSERT INTO orders (consumer_id, total_amount, delivery_fee, shipping_address, shipping_city, 
-                      shipping_phone, payment_method, delivery_method, notes, created_at) 
-                      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
+            // Map payment method to schema values
+            $paymentMethodSchema = ($paymentMethod === 'M-Pesa') ? 'mpesa' : (($paymentMethod === 'Bank Transfer') ? 'bank_transfer' : 'cash_on_delivery');
+            $deliveryAddress = trim($shippingAddress . ', ' . $shippingCity);
+            $deliveryNotes = trim('Phone: ' . $shippingPhone . ' | Method: ' . ucfirst($deliveryMethod) . (empty($notes) ? '' : ' | Notes: ' . $notes));
+            // Insert order aligned to schema
+            $query = "INSERT INTO orders (consumer_id, order_date, total_amount, payment_method, delivery_address, delivery_notes) VALUES (?, NOW(), ?, ?, ?, ?)";
             $stmt = $conn->prepare($query);
-            $stmt->bind_param("iddssssss", $userId, $orderTotal, $deliveryFee, $shippingAddress, $shippingCity, 
-                             $shippingPhone, $paymentMethod, $deliveryMethod, $notes);
+            $stmt->bind_param("idsss", $userId, $orderTotal, $paymentMethodSchema, $deliveryAddress, $deliveryNotes);
             $stmt->execute();
-            
             $orderId = $conn->insert_id;
-            
-            // Add order items
+            // Add order items aligned to schema
             foreach ($_SESSION['cart'] as $productId => $quantity) {
-                // Get product details
                 $query = "SELECT * FROM products WHERE id = ?";
                 $stmt = $conn->prepare($query);
                 $stmt->bind_param("i", $productId);
                 $stmt->execute();
                 $product = $stmt->get_result()->fetch_assoc();
-                
                 if ($product) {
-                    // Check if enough stock (aligned with schema)
                     if ((int)$product['quantity_available'] < $quantity) {
                         throw new Exception("Not enough stock for " . $product['name']);
                     }
-                    
-                    // Add order item
-                    $query = "INSERT INTO order_items (order_id, product_id, quantity, price, status) 
-                              VALUES (?, ?, ?, ?, 'pending')";
+                    $unitPrice = (float)$product['price'];
+                    $subtotal = $unitPrice * $quantity;
+                    $query = "INSERT INTO order_items (order_id, product_id, farmer_id, quantity, unit_price, subtotal, status) VALUES (?, ?, ?, ?, ?, ?, 'pending')";
                     $stmt = $conn->prepare($query);
-                    $stmt->bind_param("iiid", $orderId, $productId, $quantity, $product['price']);
+                    $stmt->bind_param("iiiidd", $orderId, $productId, $product['farmer_id'], $quantity, $unitPrice, $subtotal);
                     $stmt->execute();
-                    
-                    // Update product stock (aligned with schema)
                     $newStock = (int)$product['quantity_available'] - $quantity;
                     $query = "UPDATE products SET quantity_available = ? WHERE id = ?";
                     $stmt = $conn->prepare($query);
@@ -148,23 +140,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['place_order'])) {
                     $stmt->execute();
                 }
             }
-            
             $conn->commit();
-            
-            // Clear cart
             unset($_SESSION['cart']);
-            
-            // Redirect to order confirmation page
             redirect('order-confirmation.php?id=' . $orderId);
             exit();
         } catch (Exception $e) {
             $conn->rollback();
             setFlashMessage('error', 'Error processing order: ' . $e->getMessage());
-        }
-    } else {
-        // Set error messages
-        foreach ($errors as $error) {
-            setFlashMessage('error', $error);
         }
     }
 }

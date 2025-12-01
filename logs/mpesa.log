@@ -1,0 +1,6 @@
+[2025-11-30 16:35:35] callback order=0 body=
+[2025-11-30 20:49:16] callback order=0 body=
+[2025-11-30 22:56:05] order=1 checkout=ws_CO_30112025225646894702589750
+[2025-11-30 20:56:30] callback order=1 body={"Body":{"stkCallback":{"MerchantRequestID":"db04-44c6-a5f2-86dfce288d2d5051","CheckoutRequestID":"ws_CO_30112025225646894702589750","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}
+[2025-12-01 09:54:52] order=1 checkout=ws_CO_01122025095535400702589750
+[2025-12-01 07:55:04] callback order=1 body={"Body":{"stkCallback":{"MerchantRequestID":"db04-44c6-a5f2-86dfce288d2d12141","CheckoutRequestID":"ws_CO_01122025095535400702589750","ResultCode":1032,"ResultDesc":"Request Cancelled by user."}}}

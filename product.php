@@ -83,33 +83,40 @@ if (!empty($images)) {
 
 // If no valid main image found, try fallbacks
 if (empty($mainImg)) {
-    if (!empty($product['image'])) {
-        $candidate = $product['image'];
+    // Try product image field
+    $candidate = trim($product['image'] ?? '');
+    if (!empty($candidate)) {
         // normalize to web-relative path
         if (strpos($candidate, 'uploads/products/') === false && !(stripos($candidate, 'http://') === 0 || stripos($candidate, 'https://') === 0)) {
             $candidate = 'uploads/products/' . ltrim($candidate, '/\\');
         }
         $mainImg = $candidate;
     }
+    // Still empty? Attempt name-based heuristic (potato, tomato, etc.)
     if (empty($mainImg)) {
-        $name = trim($product['name'] ?? '');
-        $variants = [$name, str_replace(' ', '_', $name), strtolower(str_replace(' ', '_', $name)), str_replace(' ', '-', $name)];
-        $exts = ['webp', 'jpg', 'jpeg', 'png'];
-        foreach ($variants as $nv) {
+        $nameVariants = [
+            strtolower(preg_replace('/\s+/', '', $product['name'] ?? '')),
+            strtolower($product['name'] ?? ''),
+        ];
+        $exts = ['webp','png','jpg','jpeg'];
+        foreach ($nameVariants as $nv) {
             foreach ($exts as $ext) {
                 $candidate = 'uploads/products/' . $nv . '.' . $ext;
-                if ($root && file_exists($root . DIRECTORY_SEPARATOR . $candidate)) {
-                    $mainImg = $candidate;
-                    break 2;
-                }
+                $fsCandidate = $root . DIRECTORY_SEPARATOR . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $candidate);
+                if (file_exists($fsCandidate)) { $mainImg = $candidate; break 2; }
             }
         }
     }
+    // Last resort: neutral placeholder, then tomato only if placeholder missing
     if (empty($mainImg)) {
-        if ($root && file_exists($root . DIRECTORY_SEPARATOR . 'uploads/products/Tomatoes.webp')) {
+        $neutral = 'Images/istockphoto-518782849-612x612.jpg';
+        $fsNeutral = $root . DIRECTORY_SEPARATOR . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $neutral);
+        if (file_exists($fsNeutral)) {
+            $mainImg = $neutral;
+        } elseif ($root && file_exists($root . DIRECTORY_SEPARATOR . 'uploads/products/Tomatoes.webp')) {
             $mainImg = 'uploads/products/Tomatoes.webp';
         } else {
-            $mainImg = 'Images/istockphoto-518782849-612x612.jpg';
+            $mainImg = $neutral; // even if missing, keep consistent path
         }
     }
 }

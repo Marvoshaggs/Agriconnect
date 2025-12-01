@@ -1,3 +1,11 @@
+<?php
+    if (!isset($base)) {
+        $isSubdirContext = (strpos($_SERVER['REQUEST_URI'], '/farmer/') !== false)
+                        || (strpos($_SERVER['REQUEST_URI'], '/consumer/') !== false)
+                        || (strpos($_SERVER['REQUEST_URI'], '/admin/') !== false);
+        $base = $isSubdirContext ? '../' : '';
+    }
+?>
 <footer>
     <div class="container">
         <div class="footer-container">
@@ -15,30 +23,30 @@
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="index.php">Home</a></li>
-                    <li><a href="marketplace.php">Marketplace</a></li>
-                    <li><a href="about.php">About Us</a></li>
-                    <li><a href="contact.php">Contact</a></li>
+                    <li><a href="<?php echo $base; ?>index.php">Home</a></li>
+                    <li><a href="<?php echo $base; ?>marketplace.php">Marketplace</a></li>
+                    <li><a href="<?php echo $base; ?>about.php">About Us</a></li>
+                    <li><a href="<?php echo $base; ?>contact.php">Contact</a></li>
                 </ul>
             </div>
             
             <div class="footer-section">
                 <h3>For Farmers</h3>
                 <ul>
-                    <li><a href="register.php?type=farmer">Join as Farmer</a></li>
-                    <li><a href="farmer/dashboard.php">Farmer Dashboard</a></li>
-                    <li><a href="farmer/add-product.php">Add Products</a></li>
-                    <li><a href="farmer/orders.php">Manage Orders</a></li>
+                    <li><a href="<?php echo $base; ?>register.php?type=farmer">Join as Farmer</a></li>
+                    <li><a href="<?php echo $base; ?>farmer/dashboard.php">Farmer Dashboard</a></li>
+                    <li><a href="<?php echo $base; ?>farmer/add-product.php">Add Products</a></li>
+                    <li><a href="<?php echo $base; ?>farmer/orders.php">Manage Orders</a></li>
                 </ul>
             </div>
             
             <div class="footer-section">
                 <h3>For Consumers</h3>
                 <ul>
-                    <li><a href="register.php?type=consumer">Join as Consumer</a></li>
-                    <li><a href="marketplace.php">Browse Products</a></li>
-                    <li><a href="cart.php">View Cart</a></li>
-                    <li><a href="index.php">Home</a></li>
+                    <li><a href="<?php echo $base; ?>register.php?type=consumer">Join as Consumer</a></li>
+                    <li><a href="<?php echo $base; ?>marketplace.php">Browse Products</a></li>
+                    <li><a href="<?php echo $base; ?>cart.php">View Cart</a></li>
+                    <li><a href="<?php echo $base; ?>index.php">Home</a></li>
                 </ul>
             </div>
         </div>

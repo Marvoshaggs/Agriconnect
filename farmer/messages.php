@@ -125,10 +125,20 @@ if (isset($_GET['conversation']) && is_numeric($_GET['conversation'])) {
     }
 }
 
-include '../includes/header.php';
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Agriconnect</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="../css/farmer-dashboard.css">
+</head>
+<body>
+<?php include '../includes/header.php'; ?>
 
-<link rel="stylesheet" href="../css/farmer-dashboard.css">
 
 <div class="dashboard-container">
     <div class="dashboard-sidebar">
@@ -155,7 +165,7 @@ include '../includes/header.php';
             <h1>Messages</h1>
         </div>
         
-        <?php displayFlashMessages(); ?>
+        <?php displayFlashMessage(); ?>
         
         <div class="messages-container">
             <div class="conversations-list">
@@ -291,3 +301,5 @@ include '../includes/header.php';
 </script>
 
 <?php include '../includes/footer.php'; ?>
+</body>
+</html>

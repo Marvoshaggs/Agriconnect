@@ -144,3 +144,104 @@
 [2025-11-24 11:13:50] User found: id=12, type=consumer, status=active, is_verified=0
 [2025-11-24 11:13:50] Password verified for user id=12
 [2025-11-24 11:13:50] Redirecting consumer id=12 to marketplace.php
+[2025-11-27 08:40:57] Login attempt: email=admin@agriconnect.com
+[2025-11-27 08:40:57] User found: id=1, type=admin, status=active, is_verified=1
+[2025-11-27 08:40:57] Password verified for user id=1
+[2025-11-27 08:40:57] Redirecting admin id=1 to index.php
+[2025-11-28 14:59:17] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 14:59:17] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 14:59:17] Password verified for user id=7
+[2025-11-28 14:59:17] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-28 14:59:53] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 14:59:53] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 14:59:53] Password verified for user id=9
+[2025-11-28 14:59:53] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 17:07:43] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 17:07:43] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 17:07:43] Password verified for user id=9
+[2025-11-28 17:07:43] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 17:09:19] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 17:09:19] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 17:09:19] Password verified for user id=7
+[2025-11-28 17:09:19] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-28 17:12:29] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 17:12:29] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 17:12:29] Password verified for user id=9
+[2025-11-28 17:12:29] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 17:28:29] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 17:28:29] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 17:28:29] Password verified for user id=7
+[2025-11-28 17:28:29] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-28 17:38:32] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 17:38:32] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 17:38:32] Password verified for user id=9
+[2025-11-28 17:38:32] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 17:43:21] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 17:43:21] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 17:43:21] Password verified for user id=7
+[2025-11-28 17:43:21] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-28 17:44:38] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 17:44:38] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 17:44:38] Password verified for user id=9
+[2025-11-28 17:44:38] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 17:53:38] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 17:53:38] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 17:53:38] Password verified for user id=7
+[2025-11-28 17:53:38] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-28 17:55:02] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 17:55:02] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 17:55:02] Login failed: wrong password for email=hasesan348@lorkex.com
+[2025-11-28 17:55:11] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 17:55:11] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 17:55:11] Password verified for user id=9
+[2025-11-28 17:55:11] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 18:15:18] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 18:15:18] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 18:15:18] Password verified for user id=9
+[2025-11-28 18:15:18] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 18:19:26] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 18:19:26] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 18:19:26] Password verified for user id=7
+[2025-11-28 18:19:26] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-28 18:22:26] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 18:22:26] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 18:22:26] Password verified for user id=9
+[2025-11-28 18:22:26] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 18:31:32] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 18:31:32] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 18:31:32] Password verified for user id=7
+[2025-11-28 18:31:32] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-28 18:34:00] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 18:34:00] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 18:34:00] Password verified for user id=9
+[2025-11-28 18:34:00] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 19:14:01] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 19:14:01] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 19:14:01] Password verified for user id=7
+[2025-11-28 19:14:01] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-28 19:16:59] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 19:16:59] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 19:17:00] Password verified for user id=9
+[2025-11-28 19:17:00] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 19:18:04] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 19:18:04] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 19:18:04] Password verified for user id=7
+[2025-11-28 19:18:04] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-28 19:18:36] Login attempt: email=hasesan348@lorkex.com
+[2025-11-28 19:18:36] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-28 19:18:36] Password verified for user id=9
+[2025-11-28 19:18:36] Redirecting consumer id=9 to marketplace.php
+[2025-11-28 19:20:03] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 19:20:03] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 19:20:03] Login failed: wrong password for email=tagimarvo@gmail.com
+[2025-11-28 19:20:13] Login attempt: email=tagimarvo@gmail.com
+[2025-11-28 19:20:13] User found: id=7, type=farmer, status=active, is_verified=1
+[2025-11-28 19:20:13] Password verified for user id=7
+[2025-11-28 19:20:13] Redirecting farmer id=7 to farmer/dashboard.php
+[2025-11-30 20:40:20] Login attempt: email=hasesan348@lorkex.com
+[2025-11-30 20:40:20] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-30 20:40:20] Login failed: wrong password for email=hasesan348@lorkex.com
+[2025-11-30 20:40:31] Login attempt: email=hasesan348@lorkex.com
+[2025-11-30 20:40:31] User found: id=9, type=consumer, status=active, is_verified=0
+[2025-11-30 20:40:31] Password verified for user id=9
+[2025-11-30 20:40:31] Redirecting consumer id=9 to marketplace.php

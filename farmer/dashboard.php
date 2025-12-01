@@ -130,7 +130,7 @@ while ($row = $result->fetch_assoc()) {
         </div>
         
         <div class="dashboard-stats">
-            <div class="stat-card">
+            <a href="products.php" class="stat-card" style="text-decoration:none;color:inherit;">
                 <div class="stat-icon products-icon">
                     <i class="fas fa-leaf"></i>
                 </div>
@@ -138,9 +138,9 @@ while ($row = $result->fetch_assoc()) {
                     <h3>Total Products</h3>
                     <p class="stat-number"><?php echo $totalProducts; ?></p>
                 </div>
-            </div>
+            </a>
             
-            <div class="stat-card">
+            <a href="orders.php" class="stat-card" style="text-decoration:none;color:inherit;">
                 <div class="stat-icon orders-icon">
                     <i class="fas fa-shopping-basket"></i>
                 </div>
@@ -148,9 +148,9 @@ while ($row = $result->fetch_assoc()) {
                     <h3>Total Orders</h3>
                     <p class="stat-number"><?php echo $totalOrders; ?></p>
                 </div>
-            </div>
+            </a>
             
-            <div class="stat-card">
+            <a href="orders.php?status=delivered" class="stat-card" style="text-decoration:none;color:inherit;">
                 <div class="stat-icon revenue-icon">
                     <i class="fas fa-money-bill-wave"></i>
                 </div>
@@ -158,9 +158,9 @@ while ($row = $result->fetch_assoc()) {
                     <h3>Total Revenue</h3>
                     <p class="stat-number">KSh <?php echo number_format($totalRevenue, 2); ?></p>
                 </div>
-            </div>
+            </a>
             
-            <div class="stat-card">
+            <a href="messages.php" class="stat-card" style="text-decoration:none;color:inherit;">
                 <div class="stat-icon messages-icon">
                     <i class="fas fa-envelope"></i>
                 </div>
@@ -168,7 +168,7 @@ while ($row = $result->fetch_assoc()) {
                     <h3>Messages</h3>
                     <p class="stat-number"><?php echo $unreadMessages; ?> unread</p>
                 </div>
-            </div>
+            </a>
         </div>
         
         <div class="dashboard-sections">
@@ -185,6 +185,7 @@ while ($row = $result->fetch_assoc()) {
                                 <th>Date</th>
                                 <th>Amount</th>
                                 <th>Status</th>
+                                <th>Payment</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -196,6 +197,7 @@ while ($row = $result->fetch_assoc()) {
                                     <td><?php echo date('M d, Y', strtotime($order['order_date'])); ?></td>
                                     <td>KSh <?php echo number_format($order['subtotal'], 2); ?></td>
                                     <td><span class="status-badge status-<?php echo strtolower($order['order_status']); ?>"><?php echo $order['order_status']; ?></span></td>
+                                    <td><span class="status-badge status-<?php echo strtolower($order['payment_status']); ?>"><?php echo htmlspecialchars(ucfirst($order['payment_status'])); ?></span></td>
                                     <td><a href="order-detail.php?id=<?php echo $order['id']; ?>" class="btn-small">View</a></td>
                                 </tr>
                             <?php endforeach; ?>
@@ -268,8 +270,42 @@ while ($row = $result->fetch_assoc()) {
                         <?php foreach ($myProducts as $product): ?>
                             <div class="product-card">
                                 <div class="product-thumb">
-                                    <?php if (!empty($product['image_path'])): ?>
-                                        <img src="<?php echo '../' . htmlspecialchars($product['image_path']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>">
+                                    <?php
+                                        $rawPath = $product['image_path'] ?? '';
+                                        $imgSrc = '';
+                                        if (!empty($rawPath)) {
+                                            $normalized = str_replace('\\', '/', $rawPath);
+                                            if (stripos($normalized, 'http://') === 0 || stripos($normalized, 'https://') === 0) {
+                                                $imgSrc = $normalized;
+                                            } else {
+                                                if (stripos($normalized, 'Agriconnect/uploads/') !== false) {
+                                                    $normalized = substr($normalized, stripos($normalized, 'uploads/'));
+                                                }
+                                                if (stripos($normalized, 'uploads/') !== false) {
+                                                    $normalized = substr($normalized, stripos($normalized, 'uploads/'));
+                                                }
+                                                $webRelative = ltrim($normalized, '/');
+                                                $fsPath = dirname(__DIR__) . '/' . $webRelative; // e.g. c:/xampp/htdocs/Agriconnect/uploads/...
+                                                if (!empty($webRelative) && file_exists($fsPath)) {
+                                                    $imgSrc = '../' . $webRelative; // dashboard is under farmer/, so prepend ../
+                                                }
+                                            }
+                                        }
+
+                                        if (empty($imgSrc)) {
+                                            // Fallback chain
+                                            $fallbacks = [
+                                                'uploads/products/Tomatoes.webp',
+                                                'assets/images/placeholder-product.png'
+                                            ];
+                                            foreach ($fallbacks as $f) {
+                                                $fs = dirname(__DIR__) . '/' . $f;
+                                                if (file_exists($fs)) { $imgSrc = '../' . $f; break; }
+                                            }
+                                        }
+                                    ?>
+                                    <?php if (!empty($imgSrc)): ?>
+                                        <img src="<?php echo htmlspecialchars($imgSrc); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>">
                                     <?php else: ?>
                                         <i class="fas fa-image" style="font-size:32px;color:#9aa0a6;"></i>
                                     <?php endif; ?>

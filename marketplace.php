@@ -186,20 +186,22 @@ $products = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                                     <?php 
                                             // Normalize image paths to web-relative and validate existence
                                             $root = realpath(__DIR__);
-                                            $normalize = function($src) use ($root) {
-                                                if (empty($src)) return '';
-                                                if (stripos($src, 'http://') === 0 || stripos($src, 'https://') === 0) return $src;
-                                                $srcNorm = str_replace('\\', '/', trim($src));
-                                                $rootNorm = str_replace('\\', '/', $root);
-                                                if ($root && strpos($srcNorm, $rootNorm) === 0) {
-                                                    $srcNorm = ltrim(substr($srcNorm, strlen($rootNorm)), '/');
+                                            $normalize = function($src) {
+                                                $srcNorm = trim($src);
+                                                // Strip leading ./ and any leading slashes before uploads/
+                                                if (stripos($srcNorm, './') === 0) {
+                                                    $srcNorm = substr($srcNorm, 2);
                                                 }
-                                                while (strpos($srcNorm, '../') === 0) { $srcNorm = substr($srcNorm, 3); }
-                                                while (strpos($srcNorm, './') === 0) { $srcNorm = substr($srcNorm, 2); }
-                                                $srcNorm = ltrim($srcNorm, '/');
+                                                if (stripos($srcNorm, '/uploads/') === 0) {
+                                                    $srcNorm = substr($srcNorm, 1); // remove leading slash
+                                                }
+                                                // Normalize Windows backslashes
+                                                $srcNorm = str_replace('\\', '/', $srcNorm);
+                                                // Remove Agriconnect/ prefix when present
                                                 if (stripos($srcNorm, 'Agriconnect/uploads/') === 0) {
                                                     $srcNorm = substr($srcNorm, strlen('Agriconnect/'));
                                                 }
+                                                // If not starting with uploads/, but contains it, cut from there
                                                 if (stripos($srcNorm, 'uploads/') !== 0) {
                                                     $pos = stripos($srcNorm, 'uploads/');
                                                     if ($pos !== false) {
@@ -229,11 +231,11 @@ $products = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
                                                 $img = $candidate;
                                             }
 
-                                            // Finalize: if invalid, use Tomatoes.webp if present or fallback image
+                                            // Finalize: if invalid, use neutral placeholder fallback
                                             if (empty($img) || !$isValid($img)) {
-                                                $fallbackLocal = 'uploads/products/Tomatoes.webp';
+                                                $fallbackLocal = 'Images/istockphoto-518782849-612x612.jpg';
                                                 $fsFallback = $root . DIRECTORY_SEPARATOR . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $fallbackLocal);
-                                                $img = file_exists($fsFallback) ? $fallbackLocal : 'Images/istockphoto-518782849-612x612.jpg';
+                                                $img = file_exists($fsFallback) ? $fallbackLocal : 'uploads/products/Tomatoes.webp';
                                             }
                                     ?>
                                     <img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>">

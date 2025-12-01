@@ -22,16 +22,18 @@ if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 $orderId = $_GET['id'];
 
 // Get order details
-$query = "SELECT o.*, CONCAT(u.first_name, ' ', u.last_name) as customer_name, u.email as customer_email,
-          o.shipping_address, o.shipping_city, o.shipping_phone, o.payment_method,
-          o.created_at, o.total_amount, o.delivery_fee, o.notes
+$query = "SELECT o.*, 
+                 o.order_date, o.total_amount, o.delivery_fee, o.notes,
+                 CONCAT(u.first_name, ' ', u.last_name) AS customer_name,
+                 u.phone AS customer_phone, u.email AS customer_email
           FROM orders o
-          JOIN users u ON o.user_id = u.id
+          JOIN users u ON o.consumer_id = u.id
           WHERE o.id = ? AND o.id IN (
               SELECT DISTINCT oi.order_id FROM order_items oi
               JOIN products p ON oi.product_id = p.id
               WHERE p.farmer_id = ?
-          )";
+          )
+          LIMIT 1";
 $stmt = $conn->prepare($query);
 $stmt->bind_param("ii", $orderId, $farmerId);
 $stmt->execute();
@@ -141,7 +143,7 @@ include '../includes/header.php';
                     <div class="info-grid">
                         <div class="info-item">
                             <span class="info-label">Order Date:</span>
-                            <span class="info-value"><?php echo date('F d, Y h:i A', strtotime($order['created_at'])); ?></span>
+                            <span class="info-value"><?php echo date('F d, Y h:i A', strtotime($order['order_date'])); ?></span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">Customer:</span>
@@ -254,7 +256,7 @@ include '../includes/header.php';
                 </div>
                 
                 <div class="order-actions">
-                    <a href="messages.php?new=<?php echo $order['user_id']; ?>" class="btn btn-secondary">
+                    <a href="messages.php?new=<?php echo $order['consumer_id']; ?>" class="btn btn-secondary">
                         <i class="fas fa-envelope"></i> Message Customer
                     </a>
                     <a href="#" class="btn btn-primary print-order">
